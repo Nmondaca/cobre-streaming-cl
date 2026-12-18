@@ -1,0 +1,18 @@
+# Sin secretos: autenticación con las credenciales por defecto de Google (ADC), igual que en P1.
+mineria:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev: &base
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', 'sin-proyecto') }}"
+      location: "{{ env_var('GCP_REGION', 'southamerica-west1') }}"
+      dataset: "{{ env_var('DBT_DATASET_DEV', 'mineria_dbt_dev') }}"
+      threads: 4
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      # Tope de seguridad por consulta (1 GB)
+      maximum_bytes_billed: 1000000000
+    prod:
+      <<: *base
+      dataset: mineria

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_equipo
+    description: Equipos de la faena con sus sensores y rangos normales.
+    columns:
+      - name: equipo_id
+        data_tests: [unique, not_null]
+
+  - name: fct_disponibilidad_diaria
+    description: Minutos operando, detenido y disponibilidad por equipo y día (hora de Chile).
+    columns:
+      - name: equipo_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_equipo')
+                field: equipo_id
+      - name: disponibilidad
+        data_tests:
+          - entre:
+              arguments:
+                minimo: 0
+                maximo: 1
+
+  - name: fct_produccion_diaria
+    description: Toneladas, cobre fino y valor producido estimado por día.
+    columns:
+      - name: fecha
+        data_tests: [unique, not_null]
+      - name: toneladas
+        data_tests:
+          - entre:
+              arguments:
+                minimo: 0
+                maximo: 80000  # 3.200 t/h × 24 h, con margen
+      - name: precio_usd_lb
+        description: Último precio publicado (hasta dias_arrastre_precio días antes).
+        data_tests:
+          - not_null:
+              config:
+                severity: warn

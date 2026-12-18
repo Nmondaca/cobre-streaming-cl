@@ -1,0 +1,68 @@
+[
+  {
+    "name": "alerta_id",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Hash determinista de event_id y regla"
+  },
+  {
+    "name": "ts",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "ts_evento de la lectura que gatilló la alerta"
+  },
+  {
+    "name": "ts_deteccion",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "Instante en que el pipeline la detectó"
+  },
+  {
+    "name": "equipo_id",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": ""
+  },
+  {
+    "name": "sensor",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": ""
+  },
+  {
+    "name": "valor",
+    "type": "FLOAT",
+    "mode": "REQUIRED",
+    "description": ""
+  },
+  {
+    "name": "regla",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "umbral o zscore"
+  },
+  {
+    "name": "severidad",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "media o alta"
+  },
+  {
+    "name": "zscore",
+    "type": "FLOAT",
+    "mode": "NULLABLE",
+    "description": "z-score de la lectura respecto de la media móvil (si ya hay calentamiento)"
+  },
+  {
+    "name": "limite",
+    "type": "FLOAT",
+    "mode": "NULLABLE",
+    "description": "Máximo normal superado (regla umbral)"
+  },
+  {
+    "name": "event_id",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": ""
+  }
+]

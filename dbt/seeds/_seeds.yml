@@ -1,0 +1,34 @@
+version: 2
+
+seeds:
+  - name: equipos
+    description: Catálogo de equipos de la faena simulada (generado con scripts/generar_seeds.py).
+    config:
+      column_types:
+        capacidad_tph: float64
+        es_equipo_produccion: bool
+    columns:
+      - name: equipo_id
+        data_tests: [unique, not_null]
+
+  - name: rangos_sensor
+    description: Régimen normal de cada sensor; min_normal separa equipo detenido de operando.
+    config:
+      column_types:
+        media: float64
+        min_normal: float64
+        max_normal: float64
+    columns:
+      - name: equipo_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('equipos')
+                field: equipo_id
+
+  - name: parametros_faena
+    description: Ley media de cabeza y recuperación metalúrgica de la planta simulada.
+    config:
+      column_types:
+        ley_media_cu_pct: float64
+        recuperacion_pct: float64

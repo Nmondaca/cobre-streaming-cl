@@ -1,0 +1,28 @@
+name: mineria
+version: "0.1.0"
+config-version: 2
+profile: mineria
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  # Proyecto y dataset de P1 donde está el precio diario del cobre (marts.fct_indicadores_diarios)
+  p1_proyecto: "{{ env_var('P1_PROJECT_ID', env_var('GCP_PROJECT_ID', 'sin-proyecto')) }}"
+  p1_dataset: marts
+  # Dataset donde escribe el pipeline
+  dataset_streaming: mineria
+  # Días hacia atrás que se busca el último precio publicado (fines de semana y feriados de la BML)
+  dias_arrastre_precio: 7
+
+models:
+  mineria:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

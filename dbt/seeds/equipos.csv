@@ -1,0 +1,9 @@
+equipo_id,tipo_equipo,area,capacidad_tph,es_equipo_produccion
+CHANCADOR-01,chancador,chancado,3000.0,False
+CHANCADOR-02,chancador,chancado,3000.0,False
+CORREA-01,correa,chancado,3200.0,False
+CORREA-02,correa,molienda,3200.0,True
+MOLINO-01,molino,molienda,1250.0,False
+MOLINO-02,molino,molienda,1250.0,False
+BOMBA-01,bomba,flotacion,0.0,False
+BOMBA-02,bomba,flotacion,0.0,False

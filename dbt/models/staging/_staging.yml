@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_sensores_1min
+    description: Agregados de 1 minuto con unidad y marca de equipo operando.
+    columns:
+      - name: operando
+        description: true si el promedio del minuto está sobre el mínimo normal del sensor.
+
+  - name: stg_precio_cobre
+    description: Precio diario del cobre desde P1 (solo días hábiles de la BML).
+    columns:
+      - name: fecha
+        data_tests: [unique, not_null]
+      - name: precio_usd_lb
+        data_tests: [not_null]

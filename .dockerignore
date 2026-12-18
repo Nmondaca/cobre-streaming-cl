@@ -1,0 +1,10 @@
+.venv/
+.git/
+data/
+terraform/
+dbt/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+gcloud/
+.env

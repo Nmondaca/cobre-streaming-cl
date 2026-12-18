@@ -1,0 +1,100 @@
+# Ejecución local de punta a punta, sin costo:
+#   emulador de Pub/Sub → simulador → pipeline Beam (DirectRunner) → archivos JSONL o BigQuery
+#                                                      └→ tópico alertas → notificador
+#
+#   docker compose up --build          → todo en primer plano (Ctrl+C para detener)
+#   docker compose logs -f pipeline    → ver el pipeline
+#   docker compose down                → detener y borrar los contenedores
+#
+# Por defecto el pipeline escribe en ./data/salida/*.jsonl. Para escribir en BigQuery:
+# PIPELINE_SALIDA=bigquery y GCP_PROJECT_ID en .env, y credenciales ADC (ver README).
+---
+x-app: &app
+  build: .
+  image: mineria-streaming:local
+  env_file:
+    - path: .env
+      required: false
+  environment: &app-env
+    PUBSUB_EMULATOR_HOST: pubsub:8085
+    GCP_PROJECT_ID: ${GCP_PROJECT_ID:-mineria-local}
+
+services:
+  pubsub:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: >
+      gcloud beta emulators pubsub start --host-port=0.0.0.0:8085 --project=mineria-local
+    ports:
+      - "8085:8085"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8085"]
+      interval: 3s
+      retries: 20
+      start_period: 5s
+
+  setup:
+    <<: *app
+    command: ["python", "-m", "scripts.emulador_setup", "--proyecto", "mineria-local"]
+    depends_on:
+      pubsub:
+        condition: service_healthy
+    restart: "no"
+
+  pipeline:
+    <<: *app
+    command:
+      - python
+      - -m
+      - pipeline.streaming_pipeline
+      # Runner clásico de Python: soporta Pub/Sub en streaming sin descargar Prism
+      - --runner=apache_beam.runners.direct.direct_runner.BundleBasedDirectRunner
+      - --fuente=pubsub
+      - --suscripcion=projects/mineria-local/subscriptions/sensores-pipeline
+      - --topico_alertas=projects/mineria-local/topics/alertas
+      - --salida=${PIPELINE_SALIDA:-local}
+      - --directorio_salida=/app/data/salida
+      - --project=${GCP_PROJECT_ID:-mineria-local}
+      - --dataset=${BQ_DATASET:-mineria}
+    environment:
+      <<: *app-env
+      GOOGLE_CLOUD_PROJECT: ${GCP_PROJECT_ID:-mineria-local}
+    volumes:
+      - ./data:/app/data
+      # Credenciales ADC de gcloud (solo lectura); solo hacen falta con PIPELINE_SALIDA=bigquery
+      - ${GCLOUD_CONFIG_DIR:-./gcloud}:/home/mineria/.config/gcloud:ro
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: on-failure
+
+  simulador:
+    <<: *app
+    command: ["python", "-m", "simulator.main"]
+    environment:
+      <<: *app-env
+      SIM_SALIDA: pubsub
+      SIM_PROYECTO: mineria-local
+      SIM_TOPICO: sensores
+      SIM_INTERVALO_S: ${SIM_INTERVALO_S:-5}
+      SIM_TASA_FALLAS: ${SIM_TASA_FALLAS:-0.5}
+      SIM_TASA_DETENCIONES: ${SIM_TASA_DETENCIONES:-0.1}
+      SIM_PROB_TARDIO: ${SIM_PROB_TARDIO:-0.02}
+      SIM_PROB_MUY_TARDIO: ${SIM_PROB_MUY_TARDIO:-0.005}
+      SIM_PROB_DUPLICADO: ${SIM_PROB_DUPLICADO:-0.01}
+      SIM_PROB_INVALIDO: ${SIM_PROB_INVALIDO:-0.002}
+    depends_on:
+      pipeline:
+        condition: service_started
+    restart: on-failure
+
+  notificador:
+    <<: *app
+    command:
+      - python
+      - -m
+      - notifier.main
+      - --suscripcion=projects/mineria-local/subscriptions/alertas-notificador
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: on-failure

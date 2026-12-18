@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: mineria
+    description: Vistas sobre las tablas que escribe el pipeline de streaming (las crea Terraform).
+    schema: "{{ var('dataset_streaming') }}"
+    tables:
+      - name: v_agg_sensores_1min
+        description: Un registro por ventana de 1 minuto, equipo y sensor (paneles ya combinados).
+      - name: v_alertas
+        description: Alertas de anomalía sin duplicados.
+
+  - name: p1
+    description: Data warehouse de indicadores económicos (proyecto P1).
+    database: "{{ var('p1_proyecto') }}"
+    schema: "{{ var('p1_dataset') }}"
+    tables:
+      - name: fct_indicadores_diarios
+        description: Indicadores diarios de Chile; se usa indicador_id = 'cobre' (USD por libra, BML).

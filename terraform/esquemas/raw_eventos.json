@@ -1,0 +1,74 @@
+[
+  {
+    "name": "event_id",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Identificador único del evento (UUID); clave de deduplicación"
+  },
+  {
+    "name": "equipo_id",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Equipo que emitió la lectura, p. ej. MOLINO-02"
+  },
+  {
+    "name": "tipo_equipo",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "chancador, molino, correa o bomba"
+  },
+  {
+    "name": "sensor",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "temperatura, vibracion, corriente o flujo"
+  },
+  {
+    "name": "valor",
+    "type": "FLOAT",
+    "mode": "REQUIRED",
+    "description": "Lectura en la unidad indicada"
+  },
+  {
+    "name": "unidad",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Unidad de la lectura"
+  },
+  {
+    "name": "ts_evento",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "Instante de la medición (tiempo de evento)"
+  },
+  {
+    "name": "ts_envio",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "Instante en que el equipo publicó la lectura"
+  },
+  {
+    "name": "ts_ingesta",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "Instante en que el pipeline la procesó (tiempo de procesamiento)"
+  },
+  {
+    "name": "etiqueta_anomalia",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Solo evaluación: tipo de anomalía inyectada por el simulador"
+  },
+  {
+    "name": "anomalia_id",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Solo evaluación: episodio inyectado por el simulador"
+  },
+  {
+    "name": "entrega_simulada",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Solo evaluación: normal, tardio, muy_tardio o duplicado"
+  }
+]

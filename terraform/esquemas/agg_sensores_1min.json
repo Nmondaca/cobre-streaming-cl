@@ -1,0 +1,80 @@
+[
+  {
+    "name": "ventana_inicio",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "Inicio de la ventana fija (tiempo de evento)"
+  },
+  {
+    "name": "ventana_fin",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "Fin de la ventana (exclusivo)"
+  },
+  {
+    "name": "equipo_id",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": ""
+  },
+  {
+    "name": "sensor",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": ""
+  },
+  {
+    "name": "n_eventos",
+    "type": "INTEGER",
+    "mode": "REQUIRED",
+    "description": "Eventos de este panel"
+  },
+  {
+    "name": "suma",
+    "type": "FLOAT",
+    "mode": "REQUIRED",
+    "description": "Suma de los valores del panel (para combinar paneles)"
+  },
+  {
+    "name": "promedio",
+    "type": "FLOAT",
+    "mode": "REQUIRED",
+    "description": "Promedio del panel; usar la vista v_agg_sensores_1min para el total"
+  },
+  {
+    "name": "minimo",
+    "type": "FLOAT",
+    "mode": "REQUIRED",
+    "description": ""
+  },
+  {
+    "name": "maximo",
+    "type": "FLOAT",
+    "mode": "REQUIRED",
+    "description": ""
+  },
+  {
+    "name": "n_tardios",
+    "type": "INTEGER",
+    "mode": "REQUIRED",
+    "description": "Eventos que llegaron después del watermark (paneles LATE)"
+  },
+  {
+    "name": "momento_panel",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "EARLY, ON_TIME o LATE"
+  },
+  {
+    "name": "indice_panel",
+    "type": "INTEGER",
+    "mode": "REQUIRED",
+    "description": "Orden del panel dentro de la ventana (0 = primero)"
+  },
+  {
+    "name": "ts_emision",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": "Instante en que el pipeline emitió el panel"
+  }
+]

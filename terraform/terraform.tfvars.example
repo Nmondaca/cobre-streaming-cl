@@ -1,0 +1,4 @@
+# Copia este archivo a terraform.tfvars (está en .gitignore) y completa los valores.
+project_id    = "mi-proyecto-gcp"
+region        = "southamerica-west1"
+desarrollador = "tu-correo@ejemplo.com"

@@ -1,0 +1,38 @@
+# Secretos y credenciales
+.env
+.env.*
+!.env.example
+*.json.key
+*credentials*.json
+gcloud/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
+terraform/crash.log
+terraform/*.tfplan
+
+# Datos locales (salidas del simulador y del pipeline)
+data/
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/

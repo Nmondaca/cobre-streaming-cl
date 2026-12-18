@@ -1,0 +1,26 @@
+[
+  {
+    "name": "payload",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Mensaje tal como llegó (truncado a 10 000 caracteres)"
+  },
+  {
+    "name": "atributos",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Atributos del mensaje de Pub/Sub, en JSON"
+  },
+  {
+    "name": "error",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Errores de validación"
+  },
+  {
+    "name": "ts_ingesta",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED",
+    "description": ""
+  }
+]
